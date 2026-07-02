@@ -1,5 +1,5 @@
 from models import Task
-from service import TasksService
+from service import TaskService
 from utils import get_description, get_id
 
 
@@ -9,7 +9,7 @@ class TaskController:
     """
     
     def __init__(self):
-        self.service: TasksService = TasksService()
+        self.service: TaskService = TaskService()
 
     def add_task(self):
         description = get_description()

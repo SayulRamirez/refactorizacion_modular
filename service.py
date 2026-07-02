@@ -2,7 +2,7 @@ from models import Task
 from repository import TaskRepository
 
 
-class TasksService:
+class TaskService:
     """
     Servicio de tarea para la conexión con el repositorio.
     """

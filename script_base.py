@@ -15,10 +15,10 @@ escribe texto en vez de un número, el programa se cae). Parte de tu
 reto también es corregir eso.
 """
 
-tareas = []
+from controller import TaskController
+from utils import get_option
 
-
-def mostrar_menu():
+def show_menu():
     print("\n===== SISTEMA DE TAREAS =====")
     print("1. Agregar tarea")
     print("2. Ver tareas")
@@ -27,59 +27,29 @@ def mostrar_menu():
     print("5. Salir")
 
 
-def agregar_tarea():
-    descripcion = input("Escribe la descripción de la tarea: ")
-    tarea = {"descripcion": descripcion, "completada": False}
-    tareas.append(tarea)
-    print(f"Tarea '{descripcion}' agregada correctamente.")
-
-
-def ver_tareas():
-    if len(tareas) == 0:
-        print("No hay tareas registradas.")
-        return
-
-    print("\n--- Lista de tareas ---")
-    for i in range(len(tareas)):
-        estado = "✔ Completada" if tareas[i]["completada"] else "✘ Pendiente"
-        print(f"{i + 1}. {tareas[i]['descripcion']} - {estado}")
-
-
-def completar_tarea():
-    ver_tareas()
-    numero = int(input("\nIngresa el número de la tarea a completar: "))
-    indice = numero - 1
-    tareas[indice]["completada"] = True
-    print(f"Tarea '{tareas[indice]['descripcion']}' marcada como completada.")
-
-
-def eliminar_tarea():
-    ver_tareas()
-    numero = int(input("\nIngresa el número de la tarea a eliminar: "))
-    indice = numero - 1
-    tarea_eliminada = tareas.pop(indice)
-    print(f"Tarea '{tarea_eliminada['descripcion']}' eliminada.")
-
-
 def main():
+    controller = TaskController()
+
+    execute_option = {
+        '1': controller.add_task,
+        '2': controller.show_tasks,
+        '3': controller.finish_task,
+        '4': controller.deleted_task,
+    }
+
     while True:
-        mostrar_menu()
-        opcion = input("Elige una opción: ")
+        show_menu()
+        option = get_option("Elige una opción: ")
 
-        if opcion == "1":
-            agregar_tarea()
-        elif opcion == "2":
-            ver_tareas()
-        elif opcion == "3":
-            completar_tarea()
-        elif opcion == "4":
-            eliminar_tarea()
-        elif opcion == "5":
-            print("¡Hasta luego!")
+        if option == '5':
+            print('¡Hasta luego!')
             break
-        else:
-            print("Opción no válida, intenta de nuevo.")
 
+        if option not in execute_option:
+            print('\n** Opción no válida, intenta de nuevo. **')
+            continue
+
+        execute_option[option]()
 
 if __name__ == "__main__":
     main()
