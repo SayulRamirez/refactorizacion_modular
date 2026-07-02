@@ -3,14 +3,14 @@ from enum import Enum
 from typing import Optional
 
 class Status(Enum):
-    COMPLETE = 'Completa'
-    PENDING = 'Pendiente'
+    COMPLETE = '✔ Completada'
+    PENDING = '✘ Pendiente'
     # IN_PROGRESS = 'En curso'
 
 @dataclass
 class Task:
     description: str
-    status: Status
+    status: Optional[Status] = Status.PENDING
     id: Optional[int] = None
 
     def __str__(self):

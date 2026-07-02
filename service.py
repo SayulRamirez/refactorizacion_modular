@@ -16,8 +16,8 @@ class TasksService:
     def get_all(self) -> list[Task]:
         return self.repository.get_all()
 
-    def completed(self, id: int) -> bool:
+    def completed(self, id: int) -> Task | None:
         return self.repository.completed(id)
     
-    def delete(self, id: int) -> bool:
+    def delete(self, id: int) -> Task | None:
         return self.repository.delete(id)

@@ -22,16 +22,15 @@ class TaskRepository:
     def get_all(self) -> list[Task]:
         return self.tasks.copy()
 
-    def completed(self, id: int) -> bool:
+    def completed(self, id: int) -> Task | None:
         for task in self.tasks:
             if task.id == id:
                 task.status = Status.COMPLETE
-                return True
-        return False
+                return task
+        return None
     
-    def delete(self, id: int) -> bool:
-        for task in self.tasks:
+    def delete(self, id: int) -> Task | None:
+        for index, task in enumerate(self.tasks):
             if task.id == id:
-                self.tasks.remove(task)
-                return True
-        return False
+                return self.tasks.pop(index)
+        return None
