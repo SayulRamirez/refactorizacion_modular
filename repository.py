@@ -1,7 +1,7 @@
 from models import Status, Task
 
 
-class TasksRepository:
+class TaskRepository:
     """
     Gestiona el almacenamiento en memoria de las tareas y sus operaciones CRUD.
     Utiliza una lista interna para simular una base de datos y autoincrementa los IDs.
